@@ -1,0 +1,117 @@
+/* stylelint-disable at-rule-no-unknown */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+  --radius-lg: 12px;
+}
+
+body {
+  @apply font-sans bg-mutedBg text-neutral900;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  /* darker red mixed with orange for a vibrant, warm background */
+  background-image: radial-gradient(circle at 8% 12%, rgba(139,31,31,0.18), transparent 14%),
+                    radial-gradient(circle at 92% 88%, rgba(255,140,0,0.10), transparent 20%),
+                    linear-gradient(135deg, rgba(139,31,31,0.96), rgba(255,140,0,0.90));
+  background-blend-mode: overlay, overlay, normal;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-size: 60% 60%, 60% 60%, cover;
+}
+
+/* Slightly lifted surface plates to keep cards readable on the tinted background */
+.surface-plate {
+  background-color: rgba(255,250,248,0.96);
+  border-radius: 12px;
+  box-shadow: 0 8px 22px rgba(12,19,31,0.06);
+}
+
+/* Clear visible focus ring for keyboard users */
+:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(139,31,31,0.12), 0 0 0 1px rgba(92,47,34,0.16);
+  border-radius: var(--radius-lg);
+}
+
+/* Utility: stronger visible focus for interactive controls */
+.focus-ring:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(255,184,107,0.14), 0 0 0 1px rgba(232,90,79,0.18);
+}
+
+/* Accent variables for easy theming */
+:root{
+  --accent: #D98C6C;
+  --accent-alt: #C76A4A;
+  --accent-light: #FFF1EB;
+}
+
+.accent-pill {
+  background: linear-gradient(90deg, rgba(232,90,79,0.12), rgba(255,184,107,0.08));
+  color: var(--accent-alt);
+  padding: 0.25rem 0.6rem;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.accent-plate {
+  background-color: var(--accent-light);
+  border-radius: 12px;
+}
+
+.container {
+  @apply mx-auto px-4 max-w-7xl;
+}
+
+.btn {
+  @apply px-4 py-2 rounded-lg font-medium transition-colors cursor-pointer;
+}
+
+.btn-primary {
+  @apply btn text-white shadow-sm;
+  background: linear-gradient(90deg, #8B1F1F 0%, #5C0F0F 70%);
+  border: none;
+  box-shadow: 0 10px 30px rgba(92,15,15,0.14);
+}
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 36px rgba(80,14,14,0.18);
+}
+
+.btn-ghost {
+  @apply btn bg-transparent text-primary hover:bg-surface focus:ring-primary;
+}
+
+.btn-secondary {
+  @apply btn bg-white text-neutral900 border;
+  border-color: rgba(71,85,105,0.12);
+}
+
+/* Accent for cards (subtle plate) */
+.card-accent {
+  @apply bg-white rounded-lg shadow-card p-4;
+  border-left: 4px solid rgba(139,31,31,0.10);
+}
+
+.card {
+  @apply bg-white rounded-lg shadow-md p-4;
+}
+
+.toast {
+  @apply fixed bottom-4 right-4 px-4 py-2 rounded-lg shadow-lg text-white z-50;
+}
+
+.toast-success {
+  @apply toast bg-green-500;
+}
+
+.toast-error {
+  @apply toast bg-red-500;
+}
+
+.skeleton {
+  @apply bg-gray-300 rounded animate-pulse;
+}
